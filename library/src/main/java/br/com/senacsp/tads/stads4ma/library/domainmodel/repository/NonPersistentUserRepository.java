@@ -13,15 +13,16 @@ public class NonPersistentUserRepository implements UserRepositoryOld<User, UUID
 
     public NonPersistentUserRepository(){
         Faker faker = new Faker();
-//        for( int i = 0; i < 100; i++ ){
-////            User user = new User(
-////                    UUID.randomUUID(),
-////                    faker.name().fullName(),
-////                    faker.internet().emailAddress(),
-////                    faker.internet().password()
-////            );
-////            this.interalData.add(user);
-//        }
+        for( int i = 0; i < 10; i++ ){
+            User user = new User(
+                    UUID.randomUUID(),
+                    faker.name().fullName(),
+                    faker.internet().emailAddress(),
+                    faker.internet().password()
+            );
+            System.out.println(user);
+            this.interalData.add(user);
+        }
     }
 
     @Override
@@ -31,14 +32,13 @@ public class NonPersistentUserRepository implements UserRepositoryOld<User, UUID
 
     @Override
     public User findById(UUID id) {
-        if(this.interalData.contains(id)){
-            for(User u : this.interalData){
-                if(u.getId().equals(id)){
-                    return u;
-                }
-            }
-        }
-        return null;
+        System.out.println("verificando " + id);
+        System.out.println(this.interalData);
+
+        return this.interalData.stream()
+                .filter(u -> u.getId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
 
     @Override

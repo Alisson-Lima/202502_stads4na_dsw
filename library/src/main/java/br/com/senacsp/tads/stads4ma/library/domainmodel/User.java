@@ -37,6 +37,14 @@ public class User {
         this.id = UUID.randomUUID();
     }
 
+    public User(UUID id, String name, String email, String password) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.password = password;
+    }
+
+
 //    public User(UUID id, String name, String email, String password) {
 //        this.id = id;
 //        this.name = name;
@@ -75,5 +83,9 @@ public class User {
                 ", email='" + email + '\'' +
                 ", password='" + password + '\'' +
                 '}';
+    }
+
+    public UUID getId(){
+        return this.id;
     }
 }

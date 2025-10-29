@@ -10,10 +10,13 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class UserServiceImpl implements UserService{
 
     private final NonPersistentUserRepository userRepository;
+
+    public UserServiceImpl(NonPersistentUserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public List<User> findAll() {
@@ -24,6 +27,9 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public User findById(UUID id) {
+        System.out.println("buscando user com id: "+id);
+        System.out.println(this.userRepository.findAll());
+        System.out.println(this.userRepository.findById(id));
         return this.userRepository.findById(id);
     }
 

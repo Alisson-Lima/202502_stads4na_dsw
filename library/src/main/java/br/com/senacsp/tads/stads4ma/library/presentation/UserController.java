@@ -11,14 +11,17 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
 
     private final UserService userService;
 
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
 
-//    @RequestMapping(produces = "json", method = RequestMethod.GET)
+
+    //    @RequestMapping(produces = "json", method = RequestMethod.GET)
     @GetMapping//http://localhost:8080/api/users
     public ResponseEntity<List<User>> fetchAllUsers() {
         return ResponseEntity.ok().body(this.userService.findAll());
@@ -27,6 +30,7 @@ public class UserController {
     @GetMapping("/{id}")
     public ResponseEntity<User> fetchById(@PathVariable UUID id) {
         User user = this.userService.findById(id);
+        System.out.println(user);
         if( user == null )
             return ResponseEntity.notFound().build();
 
